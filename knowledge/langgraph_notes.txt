@@ -1,0 +1,22 @@
+LangGraph learning notes
+
+LangGraph is a framework for building stateful, multi-step, and cyclic LLM workflows.
+Core concepts:
+1. State: shared data passed and updated across nodes.
+2. Node: function that reads state and returns partial state updates.
+3. Edge: connection between nodes.
+4. START and END: graph entry and exit points.
+5. Conditional edges: route execution dynamically based on state.
+
+Best practice:
+- Start with a minimal graph first, then add branches.
+- Keep state schema stable and explicit.
+- Add retries and fallback nodes for robustness.
+- Use stream() to observe intermediate execution.
+- Use memory/checkpoint for multi-turn sessions.
+
+RAG in LangGraph:
+- Build index from your local documents.
+- Retrieve top-k chunks for user query.
+- Ground model answers using retrieved chunks.
+- If retrieval is weak, ask for clarification.
